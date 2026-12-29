@@ -299,7 +299,10 @@ namespace StarClipper
             for (int i = 0; i < parts.Count; i++)
             {
                 Part p = parts[i];
-                if (p != null && p.FindModuleImplementing<ModuleStarClipperStaging>() != null)
+                if (p == null) continue;
+                string pname = p.partInfo != null ? p.partInfo.name : p.name;
+                if ((!string.IsNullOrEmpty(pname) && (pname.StartsWith("sc.vTank") || pname.StartsWith("sc_vTank")))
+                    || p.FindModuleImplementing<ModuleStarClipperStaging>() != null)
                 {
                     return true;
                 }

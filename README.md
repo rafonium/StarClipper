@@ -16,7 +16,7 @@
 <p>
   <a href="#overview">Overview</a> |
   <a href="#part-and-iva-catalog">Parts and IVA</a> |
-  <a href="#flight-control-and-staging-plugin">Flight systems</a> |
+  <a href="#flight-control-and-staging-systems">Flight systems</a> |
   <a href="#rss-and-smurff-mission-budgets">Mission budgets</a> |
   <a href="#historical-lineage">Historical lineage</a> |
   <a href="#installation">Installation</a> |
@@ -29,9 +29,9 @@
 
 ## Overview
 
-StarClipper recreates Lockheed's June 1971 `LS 200-10` STAR Clipper lifting-body orbiter and wraparound V-droptank for Kerbal Space Program 1.12.5 at `0.64x` Kerbal scale. The orbiter spine measures `30.50 m` long and `9.517 m` wide across the aft body, expanding to `14.474 m` span across the 30-degree outward-canted tip fins. Twelve `.mu` models totaling `112,206` triangles use 60 box and capsule colliders, zero mesh colliders, and twelve ReStock-matched DDS textures occupying `45.67 MiB` VRAM.
+StarClipper recreates Lockheed's June 1971 `LS 200-10` STAR Clipper lifting-body orbiter and wraparound V-droptank for Kerbal Space Program 1.12.5 at `0.64x` Kerbal scale. The orbiter spine measures `30.50 m` long and `9.517 m` wide across the aft body, expanding to `14.415 m` span across the 60-degree canted lifting wings. Twelve `.mu` models totaling `121,090` triangles use `58` box and capsule colliders, zero mesh colliders, and twelve ReStock-matched DDS textures occupying `45.67 MiB` VRAM.
 
-Four custom `PartModule` classes drive Lockheed's 60-degree over-the-shoulder V-tank staging mechanism, split ventral body-flap trim and damping, canted tip-fin rudders with high-AoA bank coordination and split speed brakes, and radiator-interlocked payload bay doors. Balance is tuned natively for 1x Real Solar System with SMURFF while keeping stock LFO fallbacks when CryoTanks is not installed.
+Flight handling and staging intentionally use **pure standard Stock KSP modules** with zero overcomplicated gimmicks: native `ModuleLiftingSurface` and `ModuleControlSurface` on the delta lifting body, thick 60-degree auto-canted wings with seamless integrated control surfaces, and compact `-10%` ventral body flap, paired with a normal `ModuleDecouple` + 4x integrated UP-FORWARD Sepratron solid separation motors on the wraparound V-droptank. Only the radiator-interlocked payload bay doors use a lightweight C# `PartModule`. Balance is tuned natively for 1x Real Solar System with SMURFF while keeping stock LFO fallbacks when CryoTanks is not installed.
 
 <table>
   <tr>
@@ -46,8 +46,8 @@ Four custom `PartModule` classes drive Lockheed's 60-degree over-the-shoulder V-
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/renders/04-Staging-60deg-Sweep.png" alt="StarClipper 60-degree over-the-shoulder V-tank staging" width="100%">
-      <br><sub>60-degree over-the-shoulder wraparound V-droptank staging</sub>
+      <img src="docs/renders/04-Staging-60deg-Sweep.png" alt="StarClipper UP-FORWARD Sepratron V-tank separation and compact Stock body flap" width="100%">
+      <br><sub>28-deg UP-FORWARD Sepratron V-droptank separation & compact Stock body flap</sub>
     </td>
     <td align="center" width="50%">
       <img src="docs/renders/06-Kerbal-4Seat-IVA.png" alt="StarClipper four-seat flight deck IVA with six stock gauges" width="100%">
@@ -62,7 +62,7 @@ Four custom `PartModule` classes drive Lockheed's 60-degree over-the-shoulder V-
 | Runtime framework | .NET Framework 4.7.2 |
 | Required dependencies | `ModuleManager` and `B9PartSwitch` |
 | Optional integrations | `CryoTanks`, `SMURFF`, `RealSolarSystem`, `RocketMotorMenagerie`, `Waterfall`, `z_BetterRCS`, `CommunityTechTree`, `Firefly`, `zzz_Deferred` |
-| Orbiter dimensions | `30.50 m` long, `14.474 m` fin span, `2.60 x 11.20 m` cleared payload bay |
+| Orbiter dimensions | `30.50 m` long, `14.415 m` wing span, `2.60 x 11.20 m` cleared payload bay |
 | Orbiter TPS finishes | Three B9PartSwitch liveries: `LS200_LI1500`, `L2S112_Metallic`, and `FullDark` |
 
 ## Part and IVA catalog
@@ -74,9 +74,9 @@ All eight orbiter thermal-protection parts share `scOrbiterTPS` finish switching
 | `sc_cockpit` | SC-200 Forward Fuselage and Flight Deck | `11.00 m` long, `s = 0.00` to `11.00 m` | `6.65 t` (`3.325 t` SMURFF) | `32,100` | 4 crew, `sc_cockpit_iva`, `1,600` EC, `380` MonoPropellant, 12 flush RCS (`5.0 kN`, `285/120 s`), `55/45/35` reaction wheel, `12 EC/s` hydrolox fuel cell, `scNoseBallast` `+0 / +0.5 / +1.0 t`, `2600 / 2950 K`. |
 | `sc_payloadBay` | SC-200 Delta Lifting-Body Payload Bay | `12.00 m` long, `2.81 x 2.88 x 11.7 m` bay | `4.20 t` | `19,500` | `125 deg` dual doors (`4.5 s`) bound to `ModuleCargoBay`, `12,000` radiator, `14,000` vol LH2/Ox chine tanks (`28.26 t`) or `5,800` vol stock LFO fallback, `deflectionLiftCoeff = 3.30`. |
 | `sc_aftFuselage` | SC-200 Aft Fuselage and Deep Recessed Engine Bay | `7.50 m` long, `1.35 m` deep cove | `4.10 t` | `27,600` | `240` MonoPropellant, 14 flush 6-DOF RCS (`5.5 kN`, total orbiter 26 cavities), dorsal `vtankPivot` node, `16,000` vol LH2/Ox aft tank (`32.30 t`: `24.2 t` ascent plus `8.1 t` OMS) or `6,700` vol stock LFO, `deflectionLiftCoeff = 3.70`. |
-| `sc_tipFinL` and `sc_tipFinR` | SC-200 Canted Lifting Wing and Tip Fin | `30 deg` outward cant, `4.65 m` wing span | `1.05 t` each | `5,600` each | `ClarkY` lifting surface (`3.20` lift coeff), `ModuleStarClipperTipFin` `+-25 deg` rudder (`4.5 m^2`) and `45 deg` split speed brake (`2.2 m^2`). |
-| `sc_bodyFlap` | SC-200 Full-Span Split Ventral Body Flap | `7.30 m` split span, `1.55 m` chord, `+6.5 deg` reflex | `0.95 t` | `5,400` | `ModuleStarClipperBodyFlap` with `16 m^2` split elevon halves, `2600 / 2850 K` rating, `0.94` emissivity. |
-| `sc_vTank` | SC-200 Wraparound V-Droptank and 60-Deg Pivot | Twin `4.00 m` x `31.40 m` legs, `9.98 deg` half-spread | `2.10 t` base | `46,000` | `244,000` vol (`492.6 t` LH2/Ox, `96.07%` wet mass fraction under SMURFF), `0.00 deg` CoM-to-thrust alignment, `ModuleStarClipperStaging`, three liveries (`SOFI_Orange`, `Painted_White`, `Bare_Al2219`). |
+| `sc_tipFinL` and `sc_tipFinR` | SC-200 Canted Lifting Wing and Tip Fin | `60 deg` auto-canted thick airfoil (`0.48 -> 0.21 m`), `4.65 m` span | `1.05 t` each | `5,600` each | Pure Stock `ModuleControlSurface` on seamless integrated `CtrlSurfacePivot` (`3.00` lift coeff, `+-24 deg` range, `34%` area, cleared `-36..+36 deg` against wing & hull). |
+| `sc_bodyFlap` | SC-200 Compact Split Ventral Body Flap | `6.58 m` split span (`-10%`), `1.44 m` chord, neutral `0 deg` | `0.86 t` | `5,400` | Pure Stock `ModuleControlSurface` on `TrimFlapPivot` (`3.02` lift coeff, `+-20 deg` pitch/trim/deploy range, `2600 / 2850 K` rating, `0.94` emissivity). |
+| `sc_vTank` | SC-200 Wraparound V-Droptank & Separation Motors | Twin `4.00 m` x `31.40 m` legs, `9.98 deg` half-spread, 4x Sepratrons | `2.10 t` base | `46,000` | `244,000` vol (`492.6 t` LH2/Ox, `96.07%` wet mass fraction under SMURFF), `0.00 deg` CoM-to-thrust alignment, normal `ModuleDecouple` + 4x integrated `360 kN` UP-FORWARD (`28 deg`) `SolidFuel` separation SRMs (`48` SF), three liveries (`SOFI_Orange`, `Painted_White`, `Bare_Al2219`). |
 | `sc_engine_rs25_53` | SC-25-53 'Clipper' Shuttle-Mount Sustainer | `2.04 m` bell, `2.27 m` STS dome | `3.75 t` (`1.406 t` SMURFF) | `48,000` | `1,935 kN` base (`2,902.5 kN` vac / `2,517.7 kN` SL under SMURFF, `2,950 kN` without SMURFF), `445 / 386 s` Isp, `+-3.0 deg` gimbal. Clones `rmm_cotopaxi` if RocketMotorMenagerie is installed or uses bundled fallback mesh. |
 | `sc_engine_oms_rl10` | SC-10A 'Clipper-OMS' Orbital Maneuvering Engine | `0.71 m` bell | `0.17 t` | `5,200` | `45 kN` base (`67.5 kN` SMURFF; four engines deliver `270 kN`), `442 / 160 s` Isp, `+-7.0 deg` gimbal, `1.2 EC/s` alternator. |
 | `sc_gearNose` and `sc_gearMain` | SC-200 Flush Retractable Nose and Main Gear | `0.32 m` nose and `0.42 m` main twin wheels | `0.30 t` / `0.50 t` | `2,400` / `3,200` | Ceramic flush gear doors (`21.5 cm` nose and `17.6 cm` main stow depth), steerable nose gear (`32 deg` to `10 deg`), `22.77 deg` neutral tailscrape angle. |
@@ -85,18 +85,17 @@ All eight orbiter thermal-protection parts share `scOrbiterTPS` finish switching
 
 `Spaces/sc_cockpit_iva.cfg` loads `sc_cockpit_iva.mu` strictly on Unity Layer 16 `InternalSpace` with at least `50 mm` hull clearance, four exterior-matched windows, four helmetless crew seats named `Commander Left`, `Pilot Right`, `Mission Specialist 1`, and `Mission Specialist 2` with dedicated portrait cameras, and six live stock `PROP` gauges including two `NavBall` instruments, `AltimeterThreeHands`, `RadarAltimeter`, `VSI`, and `IndicatorPanel`.
 
-## Flight control and staging plugin
+## Flight control and staging systems
 
 ```mermaid
 flowchart LR
-    V[V-Tank Staging\nModuleStarClipperStaging] -->|Cut crossfeed and ignore collisions| S[Rotate PivotArm -60 deg at 28 deg/s]
-    S -->|Decouple at 60 deg| R[Apply 2.8 m/s dorsal, 1.4 m/s aft, 12 deg/s pitch]
-    R -->|2.5 s grace timer| C[Restore orbiter-tank collisions]
+    S[Single Stage Event on sc_vTank] --> D[Normal ModuleDecouple\n120 kN dorsal push]
+    S --> M[4x Integrated Sepratron SRMs\n360 kN at 28 deg UP-FORWARD]
+    D & M --> C[Clean separation UP & FORWARD\nclearing thick wings and fuselage]
 ```
 
-- **Split ventral body flap (`ModuleStarClipperBodyFlap`).** Runs in `Auto`, `Ascent` retracted to `-42 deg`, `Reentry` capped at `-5 deg` windward deflection, or `Landing` full range down to `-15 deg`. In `Auto` mode, the flap retracts automatically while the V-tank is attached or during Stage-2 ascent between `20 km` and `175 km` with throttle above `15%`, enters `Reentry` above `Mach 1.6` or `22 km`, and transitions to `Landing` below that envelope. Computes split left and right aero forces with active pitch `0.65` and roll `0.45` rate damping, reports positive `ITorqueProvider` authority to SAS and MechJeb2, contributes CoL via `ILiftProvider`, and drives thermal leading-edge glow from `800 K` to `2600 K`.
-- **Canted tip fins (`ModuleStarClipperTipFin`).** Drives `+-25 deg` rudders and `45 deg` inward split speed brakes at `55 deg/s`, bound directly to KSP's `Brakes` action group. Blends active yaw rate damping at `0.75` with Space-Shuttle-style roll-to-yaw bank coordination at `0.50` whenever `sin(AoA) > 0.30` and `Mach > 1.5`, while reporting yaw authority through `ITorqueProvider`.
-- **60-degree over-the-shoulder V-tank staging (`ModuleStarClipperStaging`).** Triggered via normal staging, PAW, or action group. Cuts fuel crossfeed, disables orbiter-to-tank collisions, swings `PivotArm` `-60 deg` at `28 deg/s`, decouples at `60 deg` with `2.8 m/s` dorsal, `1.4 m/s` aft, and `12 deg/s` pitch-up separation impulse, and restores collisions after `2.5 s`. Includes an editor `Preview 60 deg Swing` slider and an `Emergency Instant Jettison` fallback.
+- **Pure Stock KSP Spaceplane Controls (`sc_bodyFlap`, `sc_tipFinL`, `sc_tipFinR`).** Both thick 60-degree auto-canted wings and the compact `-10%` (`6.58 m`) ventral body flap use standard Stock KSP `ModuleControlSurface` with custom hypersonic-to-subsonic Mach-matched lift/drag curves shared identically across the 3-part delta lifting body (`sc_cockpit`, `sc_payloadBay`, `sc_aftFuselage`). Pitch, yaw, roll, authority limiter, and deploy work natively like any standard KSP aircraft — statically stable across `10 deg` landing approach (`171–185 kts`, `L/D 5.45`) through `Mach 22` high-AoA reentry (`34–45 deg`, `L/D 1.96`).
+- **Normal Decoupler + 4x Integrated UP-FORWARD Sepratrons (`sc_vTank`).** Triggered in a single normal stage icon: standard `ModuleDecouple` (`120 kN`) fires simultaneously with four balanced outboard solid separation motors (`360 kN`, `48` SolidFuel, `ActivatesEvenIfDisconnected = True`, `exhaustDamage = False`), pushing the empty V-droptank cleanly **UP (`88%`) and FORWARD (`46%`)** away from the orbiter and canted wings.
 - **Payload bay doors (`ModuleStarClipperPayloadDoors`).** Implements `IScalarModule` with smooth-step dual doors opening up to `125 deg` over `4.5 s`, driving `ModuleCargoBay` shielding and shutting down the bay radiator automatically whenever door opening drops below `70%`.
 
 ## RSS and SMURFF mission budgets
